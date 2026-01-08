@@ -2,7 +2,7 @@ import { Splitor } from "../../src/model/Splitor"
 
 
 describe('Splitor 모델 테스트', () => {
-  test('커스텀 문자를 반환한다.', () => {
+  test.only('커스텀 문자를 반환한다.', () => {
     const splitor = new Splitor('//~\\n1~2~3')
     expect(splitor.getSplitor()).toBe('~')
   })

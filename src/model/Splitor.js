@@ -1,8 +1,19 @@
+import { Validator } from "../util/Validator.js"
+
 export class Splitor {
   #input
 
+  #splitor
+
   constructor(input) {
     this.#input = input
+    this.#splitor = this.#setSplitor(input)
+  }
+
+  #setSplitor() {
+    const splitor = this.getSplitor()
+    this.#validate(splitor)
+    return splitor
   }
 
   getSplitor() {
@@ -11,16 +22,27 @@ export class Splitor {
     return matched[1]
   }
 
+  #validate(splitor) {
+    if (splitor === ',:') {
+      Validator.validateStandardSplitString(this.#input)
+      return
+    }
+    Validator.validateCustomSplitor(splitor)
+
+    const formatString = this.#splitCustomString()
+    Validator.validateCustomSplitString(splitor, formatString)
+  }
+
   #splitCustomString() {
-    if (this.getSplitor() === ',:') return this.#input
+    if (this.#splitor === ',:') return this.#input
     return this.#input.replace(/^\/\/(.+)\\n/, '')
   }
 
   getNumbers() {
-    const splitor = this.getSplitor()
     const formatString = this.#splitCustomString()
+    console.log('formatString: ', formatString)
     return formatString
-      .split(new RegExp(`[${splitor}]`))
+      .split(new RegExp(`[${this.#splitor}]`))
       .map((str) => Number(str.trim()))
   }
 }

@@ -13,7 +13,7 @@ export class Validator {
       throw new Error("[ERROR] 숫자로 입력해주세요.")
     }
 
-    const hasNotInt = splitedString.some((str) => /[^-+]\D/.test(str))
+    const hasNotInt = splitedString.some((str) => /\D/.test(str))
     if (hasNotInt) {
       throw new Error("[ERROR] 정수로 입력해주세요.")
     }
@@ -28,8 +28,8 @@ export class Validator {
       throw new Error("[ERROR] 숫자 이외 문자로 입력해주세요.")
     }
 
-    if (/\-|\+/.test(custom)) {
-      throw new Error("[ERROR] -, + 부호 이외 문자로 입력해주세요.")
+    if (/\+/.test(custom)) {
+      throw new Error("[ERROR] + 부호 이외 문자로 입력해주세요.")
     }
   }
 
@@ -45,7 +45,7 @@ export class Validator {
       throw new Error("[ERROR] 숫자로 입력해주세요.")
     }
 
-    const hasNotInt = splitedString.some((str) => /[^-+]\D/.test(str))
+    const hasNotInt = splitedString.some((str) => /\D/.test(str))
     if (hasNotInt) {
       throw new Error("[ERROR] 정수로 입력해주세요.")
     }

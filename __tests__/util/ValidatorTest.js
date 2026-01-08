@@ -32,7 +32,7 @@ describe('Validator 테스트', () => {
     })
   })
 
-  describe.only('validateCustomSplitor', () => {
+  describe('validateCustomSplitor', () => {
     test('빈 칸을 입력하면 오류를 발생시킨다.', () => {
       const custom = ''
       function errorBox() {

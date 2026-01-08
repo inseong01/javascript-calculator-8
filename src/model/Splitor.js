@@ -40,7 +40,6 @@ export class Splitor {
 
   getNumbers() {
     const formatString = this.#splitCustomString()
-    console.log('formatString: ', formatString)
     return formatString
       .split(new RegExp(`[${this.#splitor}]`))
       .map((str) => Number(str.trim()))
